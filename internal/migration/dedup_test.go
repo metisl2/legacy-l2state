@@ -15,8 +15,8 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/ethdb"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/statefile"
 	"github.com/syndtr/goleveldb/leveldb"
 )
 

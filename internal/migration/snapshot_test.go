@@ -13,8 +13,8 @@ import (
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/ethdb"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/statefile"
 )
 
 // A prepared migration must never touch the source again for state or code.

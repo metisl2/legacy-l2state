@@ -8,7 +8,7 @@ on:
       - "*"
 
 env:
-  GHCR_REPO: ghcr.io/metis-devops/metis-l2state
+  GHCR_REPO: ghcr.io/metisl2/legacy-l2state/l2state
 
 permissions:
   contents: read
@@ -20,7 +20,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, ubuntu-26.04-arm]
-        image: [l2state, ovm-event-sync]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -40,7 +39,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.GHCR_REPO }}/${{ matrix.image }}
+          images: ${{ env.GHCR_REPO }}
 
       - name: Build
         uses: docker/build-push-action@v7
@@ -48,14 +47,13 @@ jobs:
         with:
           pull: true
           context: .
-          target: ${{ matrix.image }}
           provenance: mode=max
           sbom: true
           annotations: ${{ steps.meta.outputs.annotations }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=buildkit-${{ matrix.image }}-${{ runner.os }}-${{ runner.arch }}
-          cache-to: type=gha,mode=max,scope=buildkit-${{ matrix.image }}-${{ runner.os }}-${{ runner.arch }}
-          outputs: type=image,"name=${{ env.GHCR_REPO }}/${{ matrix.image }}",push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=buildkit-l2state-${{ runner.os }}-${{ runner.arch }}
+          cache-to: type=gha,mode=max,scope=buildkit-l2state-${{ runner.os }}-${{ runner.arch }}
+          outputs: type=image,"name=${{ env.GHCR_REPO }}",push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -66,7 +64,7 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v7
         with:
-          name: digests-${{ github.run_id }}-${{ matrix.image }}-${{ runner.os }}-${{ runner.arch }}
+          name: digests-${{ github.run_id }}-${{ runner.os }}-${{ runner.arch }}
           path: ${{ runner.temp }}/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -75,15 +73,12 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - build
-    strategy:
-      matrix:
-        image: [l2state, ovm-event-sync]
     steps:
       - name: Download digests
         uses: actions/download-artifact@v8
         with:
           path: ${{ runner.temp }}/digests
-          pattern: digests-${{ github.run_id }}-${{ matrix.image }}-*
+          pattern: digests-${{ github.run_id }}-*
           merge-multiple: true
 
       - name: Login to GHCR
@@ -100,15 +95,15 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.GHCR_REPO }}/${{ matrix.image }}
+          images: ${{ env.GHCR_REPO }}
 
       - name: Create manifest list and push
         working-directory: ${{ runner.temp }}/digests
         run: |
           docker buildx imagetools create \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
-            $(printf '${{ env.GHCR_REPO }}/${{ matrix.image }}@sha256:%s ' *)
+            $(printf '${{ env.GHCR_REPO }}@sha256:%s ' *)
 
       - name: Inspect image
         run: |
-          docker buildx imagetools inspect ${{ env.GHCR_REPO }}/${{ matrix.image }}:${{ steps.meta.outputs.version }}
+          docker buildx imagetools inspect ${{ env.GHCR_REPO }}:${{ steps.meta.outputs.version }}

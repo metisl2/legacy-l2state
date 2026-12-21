@@ -16,7 +16,7 @@ import (
 	"runtime"
 	"runtime/pprof"
 
-	"github.com/metis-devops/metis-l2state/internal/migration"
+	"github.com/metisl2/legacy-l2state/internal/migration"
 )
 
 func main() {

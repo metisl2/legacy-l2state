@@ -16,7 +16,7 @@ import (
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/rpc"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 func check(t testing.TB, err error) {

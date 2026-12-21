@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
-	"github.com/metis-devops/metis-l2state/internal/version"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/version"
 )
 
 const usage = `ovm-event-sync --rpc-url URL --out events.json [--to-block N] [options]

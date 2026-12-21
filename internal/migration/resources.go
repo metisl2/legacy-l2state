@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/ethereum/go-ethereum/common/fdlimit"
-	"github.com/metis-devops/metis-l2state/internal/readonlydb"
+	"github.com/metisl2/legacy-l2state/internal/readonlydb"
 )
 
 const (

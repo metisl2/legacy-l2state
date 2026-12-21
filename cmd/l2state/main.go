@@ -11,9 +11,9 @@ import (
 	"runtime"
 	"syscall"
 
-	"github.com/metis-devops/metis-l2state/internal/migration"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
-	"github.com/metis-devops/metis-l2state/internal/version"
+	"github.com/metisl2/legacy-l2state/internal/migration"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/version"
 )
 
 const usage = `l2state migrate --source-chaindata PATH --out FILE --wrapped-ether-code FILE --ovm-events FILE [options]

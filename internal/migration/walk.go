@@ -11,8 +11,8 @@ import (
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/trie"
-	"github.com/metis-devops/metis-l2state/internal/storageword"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/internal/storageword"
+	"github.com/metisl2/legacy-l2state/statefile"
 )
 
 type accountJob struct {

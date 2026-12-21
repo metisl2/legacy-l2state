@@ -1,4 +1,4 @@
-# metis-l2state
+# legacy-l2state
 
 Export a stopped legacy Metis l2geth state into one reusable binary file.
 `migrate` converts OVM state using hot LevelDB and a required RPC-derived event
@@ -358,18 +358,20 @@ ancient. Historical audit completion does not prove later offsetting anomalies a
 
 ## Docker
 
-Build the standalone synchronizer image with its own default entrypoint:
+The `l2state` image includes both tools. It runs `l2state` by default.
+Use `--entrypoint ovm-event-sync` before the image name to run the synchronizer.
 
 ```sh
-docker build --target ovm-event-sync -t ovm-event-sync:local .
-docker run --rm ovm-event-sync:local version
+docker build -t l2state:local .
+docker run --rm l2state:local version
+docker run --rm --entrypoint ovm-event-sync l2state:local version
 mkdir -p ./event-data
 
 # Follow head; reuse this directory and output name to resume after restart.
 docker run -d --name ovm-event-sync \
   --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$(pwd)/event-data,target=/data" \
-  ovm-event-sync:local \
+  --entrypoint ovm-event-sync l2state:local \
   --rpc-url https://your-node --out /data/events.json
 
 docker logs -f ovm-event-sync
@@ -385,20 +387,19 @@ Increase the stop timeout if writing a large checkpoint takes longer; a forced
 kill resumes from the last completed checkpoint. Logs/progress remain on stderr.
 The RPC endpoint must be reachable from inside the container.
 
-For a one-shot target, first stop any container using the same checkpoint, then:
+For a one-shot target, stop any container using the same checkpoint before
+running the following command.
 
 ```sh
 docker run --rm \
   --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$(pwd)/event-data,target=/data" \
-  ovm-event-sync:local \
+  --entrypoint ovm-event-sync l2state:local \
   --rpc-url https://your-node --out /data/events.json --to-block 123456
 ```
 
 Completion prints the result JSON and exits. RPC history and reorg checks are the
-same as the native executable. The migration image remains the default build:
-`docker build -t l2state:local .`; it also retains both binaries, so existing
-`--entrypoint ovm-event-sync` invocations continue to work.
+same as the native executable.
 
 ## Public Go reader
 
@@ -419,7 +420,7 @@ for {
 summary, err := r.Result() // available only after complete verification
 ```
 
-Import `github.com/metis-devops/metis-l2state/statefile`. Reader/Writer do not own
+Import `github.com/metisl2/legacy-l2state/statefile`. Reader/Writer do not own
 the supplied stream. `statefile.Verify` consumes and validates the entire file.
 An early reader close validates only the prefix; do not publish consumer side
 effects before complete validation. The reader verifies the file's state/root,
@@ -460,12 +461,11 @@ python3 scripts/benchmark.py --baseline-root /path/to/metis-l2geth-migration \
 ```
 
 CI includes lint, unit/race/fuzz checks, a separately pinned l2geth interoperability
-module, amd64/arm64 builds and Docker smoke tests for both entrypoints. Main/tag
-publication builds separate multi-platform images at
-`ghcr.io/metis-devops/metis-l2state/l2state` and
-`ghcr.io/metis-devops/metis-l2state/ovm-event-sync`, with SBOM/provenance. Use the
-corresponding published tag in place of the local image names above. Local tests do not
-establish remote CI, published images or production-snapshot acceptance.
+module, amd64/arm64 builds and Docker smoke tests for both tools. Pushes to
+`main` and tags publish one multi-platform image with an SBOM and provenance.
+To use a published build, replace `l2state:local` in the run commands above with
+`ghcr.io/metisl2/legacy-l2state/l2state:<tag>`. Local tests do not establish
+remote CI, published images or production-snapshot acceptance.
 
 For operator-provided original-state dumps, the test-only restorer creates a
 new, disposable legacy LevelDB containing current trie nodes, bare-hash bytecode,

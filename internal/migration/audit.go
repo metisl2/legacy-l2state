@@ -14,7 +14,7 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/holiman/uint256"
 
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 // These wire types describe mvm's existing audit v1 output. Configuration and

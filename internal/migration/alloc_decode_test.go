@@ -11,7 +11,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	gethmath "github.com/ethereum/go-ethereum/common/math"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 func TestAllocScalarStreamsOneValue(t *testing.T) {

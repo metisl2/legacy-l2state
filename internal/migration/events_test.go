@@ -14,7 +14,7 @@ import (
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/ethdb"
 	"github.com/ethereum/go-ethereum/rlp"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
 	"github.com/syndtr/goleveldb/leveldb"
 )
 

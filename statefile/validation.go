@@ -12,7 +12,7 @@ import (
 	"github.com/ethereum/go-ethereum/rlp"
 	"github.com/ethereum/go-ethereum/trie"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/internal/storageword"
+	"github.com/metisl2/legacy-l2state/internal/storageword"
 )
 
 // validator rebuilds roots from records in order. The open account's scalars

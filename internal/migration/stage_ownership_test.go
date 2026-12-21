@@ -13,7 +13,7 @@ import (
 	"github.com/ethereum/go-ethereum/rlp"
 	"github.com/ethereum/go-ethereum/trie"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/statefile"
 )
 
 // Exercise simultaneous conversion/alloc storage changes, including deletion of

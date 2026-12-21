@@ -9,8 +9,8 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/ethereum/go-ethereum/ethdb"
-	"github.com/metis-devops/metis-l2state/internal/version"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/internal/version"
+	"github.com/metisl2/legacy-l2state/statefile"
 )
 
 // DumpOptions configures an unmodified export of a stopped legacy source.

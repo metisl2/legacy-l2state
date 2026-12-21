@@ -17,7 +17,7 @@ import (
 	gethmath "github.com/ethereum/go-ethereum/common/math"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 const ovmAllocMaxCode = 1 << 20

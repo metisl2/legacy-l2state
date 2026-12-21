@@ -14,8 +14,8 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/statefile"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/statefile"
 )
 
 type accountPatch struct {

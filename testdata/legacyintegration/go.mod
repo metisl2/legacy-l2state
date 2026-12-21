@@ -1,4 +1,4 @@
-module github.com/metis-devops/metis-l2state/testdata/legacyintegration
+module github.com/metisl2/legacy-l2state/testdata/legacyintegration
 
 go 1.27.2
 

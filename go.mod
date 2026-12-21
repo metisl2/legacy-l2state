@@ -1,4 +1,4 @@
-module github.com/metis-devops/metis-l2state
+module github.com/metisl2/legacy-l2state
 
 go 1.27.4
 

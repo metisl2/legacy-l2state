@@ -10,8 +10,8 @@ import (
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/trie"
 	"github.com/holiman/uint256"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/internal/storageword"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/internal/storageword"
 )
 
 // Blocks never grow or move. Only their small directory can be reallocated.

@@ -98,7 +98,6 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, ubuntu-26.04-arm]
-        image: [l2state, ovm-event-sync]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -107,19 +106,17 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          target: ${{ matrix.image }}
           pull: true
           push: false
           load: true
-          tags: ${{ matrix.image }}:test
+          tags: l2state:test
           provenance: false
           sbom: false
-          cache-from: type=gha,scope=smoke-check-${{ matrix.image }}-${{ runner.os }}-${{ runner.arch }}
-          cache-to: type=gha,mode=max,scope=smoke-check-${{ matrix.image }}-${{ runner.os }}-${{ runner.arch }},ignore-error=true
+          cache-from: type=gha,scope=smoke-check-l2state-${{ runner.os }}-${{ runner.arch }}
+          cache-to: type=gha,mode=max,scope=smoke-check-l2state-${{ runner.os }}-${{ runner.arch }},ignore-error=true
       - name: Smoke check
         run: |
-          docker run --rm ${{ matrix.image }}:test version
-          docker run --rm ${{ matrix.image }}:test help
-          if [ '${{ matrix.image }}' = l2state ]; then
-            docker run --rm --entrypoint ovm-event-sync l2state:test version
-          fi
+          docker run --rm l2state:test version
+          docker run --rm l2state:test help
+          docker run --rm --entrypoint ovm-event-sync l2state:test version
+          docker run --rm --entrypoint ovm-event-sync l2state:test help

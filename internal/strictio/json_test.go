@@ -9,9 +9,9 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
-	"github.com/metis-devops/metis-l2state/internal/migration"
-	"github.com/metis-devops/metis-l2state/internal/ovmevents"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/migration"
+	"github.com/metisl2/legacy-l2state/internal/ovmevents"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 func TestWriteJSONRepresentation(t *testing.T) {

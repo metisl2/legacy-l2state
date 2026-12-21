@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/ethereum/go-ethereum/rlp"
-	"github.com/metis-devops/metis-l2state/internal/ethjson"
+	"github.com/metisl2/legacy-l2state/internal/ethjson"
 )
 
 // blockHeader accepts numeric fixture quantities and RPC hex quantities,

@@ -9,7 +9,7 @@ import (
 	"io"
 
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/metis-devops/metis-l2state/internal/strictio"
+	"github.com/metisl2/legacy-l2state/internal/strictio"
 )
 
 // object enforces exact required keys. jsontext rejects duplicate names.

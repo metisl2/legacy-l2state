@@ -1,7 +1,7 @@
 # Performance comparison with main
 
 Completed 2026-12-17. The baseline is the unmodified production
-code from [main at 888534d](https://github.com/metis-devops/metis-l2state/commit/888534dd3c95e0b6ebcd8361f66825f0f6cd4f14).
+code from [main at 888534d](https://github.com/metisl2/legacy-l2state/commit/888534dd3c95e0b6ebcd8361f66825f0f6cd4f14).
 The candidate is the perf source manifest recorded in [paired.json](paired.json).
 Both used Go 1.27.4 and geth v1.17.11. The independent legacy integration
 module retained its own pins. All results come from one local campaign.
@@ -84,7 +84,7 @@ alone. The measurements do not isolate the cause of that variation.
 The local dump predates the current canonical compression settings.
 Both main and perf rejected a noncanonical compressed block. For fixture
 preparation only, the unmodified restorer at
-[46caeca](https://github.com/metis-devops/metis-l2state/commit/46caecad46eac2c9ccbd7e6ada85d55580c6a2dc)
+[46caeca](https://github.com/metisl2/legacy-l2state/commit/46caecad46eac2c9ccbd7e6ada85d55580c6a2dc)
 validated the source dump with its own pinned dependencies. No validation
 was disabled. It checked the embedded header RLP, genesis hash, storage
 roots and state root before importing 32,649,233 preimages.
