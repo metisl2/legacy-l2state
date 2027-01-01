@@ -3,7 +3,7 @@ module github.com/metisl2/legacy-l2state
 go 1.27.4
 
 require (
-	github.com/ethereum/go-ethereum v1.17.11
+	github.com/ethereum/go-ethereum v1.17.12
 	github.com/gofrs/flock v0.13.2
 	github.com/holiman/uint256 v1.3.2
 	github.com/klauspost/compress v1.21.0
